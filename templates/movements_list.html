@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Product Movements</h3>
+    <a class="btn btn-primary" href="{{ url_for('movement_add') }}">Add Movement</a>
+  </div>
+  <table class="table table-striped table-sm">
+    <thead><tr><th>Time</th><th>Product</th><th>From</th><th>To</th><th>Qty</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for m in movements %}
+      <tr>
+        <td>{{ m.timestamp|datetimefmt }}</td>
+        <td>{{ m.product_id }}</td>
+        <td>{{ m.from_location or '-' }}</td>
+        <td>{{ m.to_location or '-' }}</td>
+        <td>{{ m.qty }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('movement_edit', movement_id=m.movement_id) }}">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

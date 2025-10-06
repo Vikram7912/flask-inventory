@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h3>{{ action }} Product</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Product ID</label>
+      {% if product %}
+        <input class="form-control" name="product_id" value="{{ product.product_id }}" readonly>
+      {% else %}
+        <input class="form-control" name="product_id" placeholder="e.g. P-A" required>
+      {% endif %}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input class="form-control" name="name" value="{{ product.name if product else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" name="description">{{ product.description if product else '' }}</textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">{{ action }}</button>
+    <a class="btn btn-secondary" href="{{ url_for('products_list') }}">Cancel</a>
+  </form>
+{% endblock %}

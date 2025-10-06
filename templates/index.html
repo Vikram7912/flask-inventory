@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row">
+    <div class="col-md-8">
+      <h2>Welcome</h2>
+      <p>This is the Inventory Management app. Use the navigation to add Products, Locations and Product Movements. <br>Click <a href="{{ url_for('report_balance') }}">Balance Report</a> to see stock per location.</p>
+   
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <h5>Quick Links</h5>
+        <a class="btn btn-outline-primary btn-sm mb-2" href="{{ url_for('product_add') }}">Add Product</a>
+        <a class="btn btn-outline-primary btn-sm mb-2" href="{{ url_for('location_add') }}">Add Location</a>
+        <a class="btn btn-outline-primary btn-sm mb-2" href="{{ url_for('movement_add') }}">Add Movement</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+  <h3>{{ action }} Movement</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Product</label>
+      <select class="form-select" name="product_id" required>
+        {% if movement %}
+          <option value="{{ movement.product_id }}">{{ movement.product_id }}</option>
+        {% else %}
+          <option value="">-- select product --</option>
+          {% for p in products %}
+            <option value="{{ p.product_id }}">{{ p.product_id }} - {{ p.name }}</option>
+          {% endfor %}
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">From (leave blank for inbound)</label>
+        <select class="form-select" name="from_location">
+          <option value="">-- none --</option>
+          {% for l in locations %}
+            <option value="{{ l.location_id }}" {% if movement and movement.from_location==l.location_id %}selected{% endif %}>{{ l.location_id }} - {{ l.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">To (leave blank for outbound)</label>
+        <select class="form-select" name="to_location">
+          <option value="">-- none --</option>
+          {% for l in locations %}
+            <option value="{{ l.location_id }}" {% if movement and movement.to_location==l.location_id %}selected{% endif %}>{{ l.location_id }} - {{ l.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Quantity</label>
+      <input class="form-control" type="number" name="qty" min="1" value="{{ movement.qty if movement else 1 }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Timestamp (optional)</label>
+      <input class="form-control" type="datetime-local" name="timestamp" value="{% if movement %}{{ movement.timestamp.strftime('%Y-%m-%dT%H:%M') }}{% endif %}">
+    </div>
+
+    <button class="btn btn-primary" type="submit">{{ action }}</button>
+    <a class="btn btn-secondary" href="{{ url_for('movements_list') }}">Cancel</a>
+  </form>
+{% endblock %}
